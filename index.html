@@ -18,40 +18,44 @@
       --gold-bright: #e5c372;
       --gold-soft: #f7ebd0;
       --border: #e5e7eb;
+      --ok: #15803d;
     }
 
     * { box-sizing: border-box; }
     body {
       margin: 0;
       font-family: 'Tajawal', system-ui, sans-serif;
-      background: radial-gradient(circle at top, #1b1f27 0%, var(--bg) 62%);
+      background: radial-gradient(circle at top, #1d222c 0%, var(--bg) 62%);
       color: #f9fafb;
       min-height: 100vh;
-      padding: 20px 14px 56px;
+      padding: 20px 14px 64px;
     }
 
-    .container { max-width: 860px; margin: 0 auto; }
+    .container { max-width: 900px; margin: 0 auto; }
 
     .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
       gap: 12px;
       margin-bottom: 18px;
-      padding: 15px 20px;
-      background: linear-gradient(135deg, rgba(255,255,255,0.06), rgba(201,162,75,0.08));
-      border: 1px solid rgba(201,162,75,0.38);
+      padding: 16px 20px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.06), rgba(201,162,75,0.09));
+      border: 1px solid rgba(201,162,75,0.42);
       border-radius: 18px;
-      box-shadow: 0 14px 36px rgba(0,0,0,0.35);
+      box-shadow: 0 14px 36px rgba(0,0,0,0.38);
     }
 
-    .brand-title { font-size: 23px; font-weight: 800; color: #fff; }
+    .brand-title { font-size: 24px; font-weight: 800; color: #fff; }
     .brand-sub { font-size: 11px; letter-spacing: 0.16em; color: var(--gold-bright); text-transform: uppercase; }
+
+    .top-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 
     .btn-ghost {
       background: rgba(201,162,75,0.12);
       color: var(--gold-soft);
-      border: 1px solid rgba(201,162,75,0.45);
+      border: 1px solid rgba(201,162,75,0.48);
       border-radius: 11px;
       padding: 9px 14px;
       font-family: inherit;
@@ -66,8 +70,8 @@
       color: var(--ink);
       border-radius: 22px;
       padding: 24px;
-      box-shadow: 0 28px 70px rgba(0,0,0,0.5);
-      border: 1px solid rgba(201,162,75,0.25);
+      box-shadow: 0 28px 70px rgba(0,0,0,0.52);
+      border: 1px solid rgba(201,162,75,0.28);
     }
 
     .hero-copy {
@@ -76,7 +80,7 @@
       padding-bottom: 16px;
       border-bottom: 1px solid #eef0f3;
     }
-    .hero-copy h1 { margin: 0 0 6px; font-size: 24px; font-weight: 800; color: #111315; }
+    .hero-copy h1 { margin: 0 0 6px; font-size: 25px; font-weight: 800; color: #111315; }
     .hero-copy p { margin: 0; font-size: 14px; color: #4b5563; }
 
     .section-title { font-size: 15px; font-weight: 800; margin: 0 0 10px; color: #111315; }
@@ -103,8 +107,649 @@
       color: var(--ink);
       transition: all 0.2s ease;
     }
-    .type-btn.active { border-color: var(--gold); background: #fffaf0; box-shadow: 0 0 0 3px rgba(201,162,75,0.14); }
+    .type-btn.active { border-color: var(--gold); background: #fffaf0; box-shadow: 0 0 0 3px rgba(201,162,75,0.16); }
 
-    /* معاينة اللوحة السعودية الدقيقة */
     .preview-box {
       background: linear-gradient(180deg, #f5f6f8 0%, #ebedf2 100%);
+      border: 1px solid #dfe3ea;
+      border-radius: 18px;
+      padding: 20px 14px 22px;
+      margin-bottom: 18px;
+    }
+    .preview-title {
+      text-align: center;
+      font-size: 14px;
+      font-weight: 800;
+      color: #374151;
+      margin: 0 0 14px;
+    }
+
+    .plate-frame {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 7px;
+      border-radius: 16px;
+      background: linear-gradient(145deg, #2b303a, #0d0f13);
+      box-shadow: 0 14px 28px rgba(0,0,0,0.24);
+    }
+
+    .plate {
+      display: grid;
+      grid-template-columns: 1fr 88px 1.42fr;
+      direction: ltr;
+      border: 3.5px solid #111111;
+      border-radius: 11px;
+      background: #ffffff;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .plate-col { display: grid; grid-template-rows: 1fr 1fr; }
+    .plate-cell {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 8px;
+      min-height: 82px;
+      white-space: nowrap;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .plate-col .plate-cell:first-child { border-bottom: 3.5px solid #111111; }
+
+    .plate-ar {
+      font-family: 'Noto Naskh Arabic', 'Amiri', serif;
+      font-weight: 700;
+      font-size: clamp(24px, 5vw, 44px);
+      letter-spacing: 0.22em;
+      color: #111111;
+      line-height: 1.05;
+    }
+    .plate-en {
+      font-family: 'Barlow', sans-serif;
+      font-weight: 900;
+      font-size: clamp(22px, 4.5vw, 39px);
+      letter-spacing: 0.18em;
+      color: #111111;
+      line-height: 1.05;
+    }
+    .placeholder { color: #c7cdd6; }
+
+    .ksa-strip {
+      border-right: 3.5px solid #111111;
+      border-left: 3.5px solid #111111;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 4px;
+      background: #ffffff;
+      color: #111111;
+    }
+    .plate.transport .ksa-strip { background: #0284c7; color: #ffffff; }
+    .plate.transport .ksa-strip svg path,
+    .plate.transport .ksa-strip svg rect { fill: #ffffff; }
+
+    .ksa-emblem-wrap { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+    .ksa-text { font-size: 10px; font-weight: 800; line-height: 1.1; }
+    .ksa-code { font-size: 13px; font-weight: 900; font-family: 'Barlow', sans-serif; letter-spacing: 0.08em; }
+
+    .marker-dot {
+      width: 15px; height: 15px; border-radius: 999px;
+      background: #111111; box-shadow: inset 0 0 0 2px #ffffff;
+    }
+    .marker-tri {
+      width: 0; height: 0;
+      border-left: 9px solid transparent; border-right: 9px solid transparent;
+      border-top: 15px solid #ffffff;
+    }
+
+    .inputs-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    label { display: block; font-size: 13px; font-weight: 700; color: #374151; margin-bottom: 6px; }
+    input, select {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid #d1d5db;
+      border-radius: 11px;
+      font-family: inherit;
+      font-size: 15px;
+      text-align: center;
+      background: #fff;
+      color: #111315;
+    }
+    input:focus, select:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(201,162,75,0.14); }
+
+    .cta-btn {
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #111315, #222731);
+      color: var(--gold-bright);
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .cta-btn:hover { filter: brightness(1.08); }
+
+    .confirm-box {
+      margin-top: 14px;
+      border: 1.5px dashed var(--gold);
+      background: #fffdf7;
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: none;
+    }
+    .confirm-actions { display: flex; gap: 10px; margin-top: 10px; }
+
+    .result-card {
+      margin-top: 18px;
+      border: 1.5px solid var(--gold);
+      background: linear-gradient(180deg, #fffdf7 0%, #ffffff 100%);
+      border-radius: 16px;
+      padding: 18px;
+      display: none;
+    }
+    .result-price { font-size: 32px; font-weight: 800; color: #111315; margin: 6px 0; }
+    .result-range { font-size: 14px; color: #4b5563; margin-bottom: 12px; }
+    .result-meta {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      font-size: 12px;
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 10px;
+    }
+    .meta-item strong { display: block; font-size: 13px; color: #111315; margin-top: 2px; }
+    .note { font-size: 12px; color: #6b7280; margin-top: 10px; line-height: 1.6; }
+
+    .result-actions { display: flex; gap: 10px; margin-top: 14px; }
+    .btn-outline {
+      flex: 1; padding: 11px; border-radius: 10px;
+      border: 1.5px solid var(--gold); background: #fff; color: #111315;
+      font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer;
+    }
+    .btn-outline:hover { background: #fffaf0; }
+
+    .history-box {
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid #eef0f3;
+    }
+    .history-list { display: grid; gap: 8px; margin-top: 10px; }
+    .history-item {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      padding: 10px 14px; border: 1px solid #e5e7eb; border-radius: 11px; background: #fafafa;
+      font-size: 13px;
+    }
+
+    .modal-backdrop {
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.74);
+      display: none; align-items: center; justify-content: center;
+      padding: 16px; z-index: 50;
+    }
+    .modal {
+      width: 100%; max-width: 480px;
+      background: #fff; color: var(--ink);
+      border-radius: 16px; padding: 20px; max-height: 90vh; overflow-y: auto;
+    }
+    .modal h3 { margin: 0 0 12px; font-size: 18px; }
+    .admin-row { margin-bottom: 12px; }
+    .admin-row input { text-align: right; font-size: 14px; padding: 10px 12px; }
+    .modal-actions { display: flex; gap: 8px; margin-top: 14px; }
+    .btn-sec {
+      flex: 1; padding: 10px; border-radius: 10px; border: 1px solid #d1d5db;
+      background: #f9fafb; font-family: inherit; font-weight: 700; cursor: pointer;
+    }
+    .btn-pri {
+      flex: 1; padding: 10px; border-radius: 10px; border: none;
+      background: #111315; color: var(--gold-bright); font-family: inherit; font-weight: 700; cursor: pointer;
+    }
+    .status-pill { font-size: 12px; color: var(--ok); font-weight: 700; margin-top: 6px; display: none; }
+
+    @media (max-width: 560px) {
+      .type-grid, .inputs-grid, .result-meta { grid-template-columns: 1fr; }
+      .plate { grid-template-columns: 1fr 66px 1.32fr; }
+      .plate-cell { min-height: 68px; }
+      .result-actions, .confirm-actions { flex-direction: column; }
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; color: #000; }
+      .topbar, .type-grid, .inputs-grid, .cta-btn, .confirm-box, .result-actions, .history-box, .section-title, .hero-copy p { display: none !important; }
+      .main-card { box-shadow: none; border: none; padding: 0; }
+      .result-card { display: block !important; border: 1px solid #ccc; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div>
+        <div class="brand-title">تقييم لوحتي</div>
+        <div class="brand-sub">Taqyeem Lawhati</div>
+      </div>
+      <div class="top-actions">
+        <button class="btn-ghost" type="button" onclick="openAccount()">الحساب / التجربة</button>
+        <button class="btn-ghost" type="button" onclick="openAdmin()">إدارة معامل السوق</button>
+      </div>
+    </header>
+
+    <main class="main-card">
+      <div class="hero-copy">
+        <h1>قيّم لوحة سيارتك واعرف كم تسوى في السوق</h1>
+        <p>تقدير فوري مبني على ندرة اللوحة ونوعها ومعامل السوق المحدّث</p>
+      </div>
+
+      <div class="section-title">1. اختر نوع اللوحة</div>
+      <div class="type-grid">
+        <button type="button" class="type-btn active" id="btnPrivate" onclick="setType('private')">
+          <span>خصوصي</span>
+          <span>●</span>
+        </button>
+        <button type="button" class="type-btn" id="btnTransport" onclick="setType('transport')">
+          <span>نقل</span>
+          <span>▼</span>
+        </button>
+      </div>
+
+      <div class="preview-box">
+        <p class="preview-title">معاينة مباشرة للوحة</p>
+        <div class="plate-frame">
+          <div class="plate" id="plate">
+            <div class="plate-col">
+              <div class="plate-cell"><span class="plate-ar placeholder" id="arLetters">ق ي م</span></div>
+              <div class="plate-cell"><span class="plate-en placeholder" id="enLetters">G V Z</span></div>
+            </div>
+
+            <div class="ksa-strip">
+              <div class="ksa-emblem-wrap">
+                <svg viewBox="0 0 100 80" width="48" height="38" aria-label="شعار السيفين والنخلة">
+                  <path d="M50 4 C45 10, 41 16, 40 24 C44 21, 47 18, 50 15 C53 18, 56 21, 60 24 C59 16, 55 10, 50 4 Z" fill="#111111"/>
+                  <path d="M50 13 C42 13, 33 17, 27 25 C34 22, 41 21, 48 22 C49 18, 49 16, 50 13 Z" fill="#111111"/>
+                  <path d="M50 13 C58 13, 67 17, 73 25 C66 22, 59 21, 52 22 C51 18, 51 16, 50 13 Z" fill="#111111"/>
+                  <path d="M47 22 C37 22, 26 27, 20 36 C28 31, 37 29, 46 30 Z" fill="#111111"/>
+                  <path d="M53 22 C63 22, 74 27, 80 36 C72 31, 63 29, 54 30 Z" fill="#111111"/>
+                  <rect x="47.5" y="21" width="5" height="28" rx="1.5" fill="#111111"/>
+                  <path d="M18 44 C32 52, 46 58, 63 64 L66 60 C50 54, 36 48, 22 40 Z" fill="#111111"/>
+                  <path d="M62 63 L72 68 L74 65 L64 60 Z" fill="#111111"/>
+                  <path d="M66 57 L68 67 L65 68 L63 58 Z" fill="#111111"/>
+                  <path d="M82 44 C68 52, 54 58, 37 64 L34 60 C50 54, 64 48, 78 40 Z" fill="#111111"/>
+                  <path d="M38 63 L28 68 L26 65 L36 60 Z" fill="#111111"/>
+                  <path d="M34 57 L32 67 L35 68 L37 58 Z" fill="#111111"/>
+                </svg>
+                <div class="ksa-text">السعودية</div>
+              </div>
+              <div class="ksa-code">KSA</div>
+              <div class="marker-dot" id="typeMarker"></div>
+            </div>
+
+            <div class="plate-col">
+              <div class="plate-cell"><span class="plate-ar placeholder" id="arNums">١١١</span></div>
+              <div class="plate-cell"><span class="plate-en placeholder" id="enNums">111</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="inputs-grid">
+        <div>
+          <label for="lettersInput">الحروف العربية (حتى 3 أحرف)</label>
+          <input id="lettersInput" type="text" maxlength="5" placeholder="مثال: ق ي م" oninput="updatePlate()" />
+        </div>
+        <div>
+          <label for="numbersInput">الأرقام (حتى 4 أرقام)</label>
+          <input id="numbersInput" type="text" inputmode="numeric" maxlength="4" placeholder="مثال: 111" oninput="updatePlate()" />
+        </div>
+      </div>
+
+      <button type="button" class="cta-btn" onclick="openConfirm()">مراجعة وتأكيد بيانات اللوحة</button>
+
+      <div class="confirm-box" id="confirmBox">
+        <div style="font-size:14px;font-weight:800;color:#111315;">تأكيد بيانات التقييم</div>
+        <div class="note" id="confirmSummary"></div>
+        <div class="confirm-actions">
+          <button type="button" class="btn-sec" onclick="cancelConfirm()">تعديل البيانات</button>
+          <button type="button" class="btn-pri" onclick="evaluatePlate()">تأكيد واحتساب السعر</button>
+        </div>
+      </div>
+
+      <section class="result-card" id="resultCard">
+        <div style="font-size:13px;font-weight:700;color:#b8923a;">القيمة التقديرية حسب مؤشر السوق</div>
+        <div class="result-price" id="resPrice">—</div>
+        <div class="result-range" id="resRange">—</div>
+        <div class="result-meta">
+          <div class="meta-item">معامل السوق المطبق<strong id="resMult">—</strong></div>
+          <div class="meta-item">درجة الندرة<strong id="resRarity">—</strong></div>
+          <div class="meta-item">تاريخ تحديث السوق<strong id="resDate">—</strong></div>
+        </div>
+        <div class="note" id="resNote"></div>
+        <div class="result-actions">
+          <button type="button" class="btn-outline" onclick="window.print()">طباعة / حفظ تقرير PDF</button>
+          <button type="button" class="btn-outline" onclick="copyShareText()">نسخ نص التقييم للمشاركة</button>
+        </div>
+      </section>
+
+      <section class="history-box">
+        <div class="section-title">سجل التقييمات الأخيرة</div>
+        <div class="history-list" id="historyList">
+          <div class="note">لا توجد تقييمات محفوظة بعد في هذه الجلسة.</div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="adminModal">
+    <div class="modal">
+      <h3>إعدادات معامل السوق</h3>
+      <div class="admin-row">
+        <label for="cfgGeneral">معامل السوق العام (مثال: 1.00 طبيعي، 1.15 ارتفاع 15%)</label>
+        <input id="cfgGeneral" type="number" step="0.01" min="0.5" max="3" />
+      </div>
+      <div class="admin-row">
+        <label for="cfgPrivate">معامل فئة الخصوصي</label>
+        <input id="cfgPrivate" type="number" step="0.01" min="0.5" max="3" />
+      </div>
+      <div class="admin-row">
+        <label for="cfgTransport">معامل فئة النقل</label>
+        <input id="cfgTransport" type="number" step="0.01" min="0.5" max="3" />
+      </div>
+      <div class="admin-row">
+        <label for="cfgSpread">نطاق التذبذب السعري (± مثال: 0.18 = 18%)</label>
+        <input id="cfgSpread" type="number" step="0.01" min="0.05" max="0.45" />
+      </div>
+      <div class="status-pill" id="adminStatus">تم حفظ الإعدادات وتحديث التقدير.</div>
+      <div class="modal-actions">
+        <button class="btn-sec" type="button" onclick="closeAdmin()">إغلاق</button>
+        <button class="btn-pri" type="button" onclick="saveAdminConfig()">حفظ وتحديث الأسعار</button>
+      </div>
+      <p class="note">يُحفظ فوراً في المتصفح، وعند إضافة بيانات Supabase يتزامن مع جميع الزوار.</p>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="accountModal">
+    <div class="modal">
+      <h3>الحساب والتجربة المجانية</h3>
+      <div class="admin-row">
+        <label for="accName">الاسم أو البريد الإلكتروني</label>
+        <input id="accName" type="text" placeholder="مثال: mohammed@example.com" />
+      </div>
+      <div class="admin-row">
+        <label for="accPlan">الباقة</label>
+        <select id="accPlan">
+          <option value="trial">تجربة مجانية (5 تقييمات)</option>
+          <option value="pro">باقة التاجر (غير محدود)</option>
+        </select>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-sec" type="button" onclick="closeAccount()">إغلاق</button>
+        <button class="btn-pri" type="button" onclick="saveAccount()">حفظ بيانات الحساب</button>
+      </div>
+      <p class="note" id="accountSummary">الوضع الحالي: زائر (تجربة محلية).</p>
+    </div>
+  </div>
+
+  <script>
+    const SUPABASE_URL = '';
+    const SUPABASE_ANON_KEY = '';
+
+    const DEFAULT_CONFIG = {
+      generalMultiplier: 1.00,
+      privateMultiplier: 1.00,
+      transportMultiplier: 0.85,
+      spread: 0.18,
+      lastUpdated: new Date().toISOString().slice(0, 10)
+    };
+
+    const AR_TO_EN = {
+      'ا': 'A', 'أ': 'A', 'إ': 'A', 'آ': 'A',
+      'ب': 'B', 'ح': 'J', 'د': 'D', 'ر': 'R',
+      'س': 'S', 'ص': 'X', 'ط': 'T', 'ع': 'E',
+      'ق': 'G', 'ك': 'K', 'ل': 'L', 'م': 'Z',
+      'ن': 'N', 'ه': 'H', 'هـ': 'H', 'و': 'U', 'ى': 'V', 'ي': 'V'
+    };
+    const DIGITS_MAP = { '0':'٠','1':'١','2':'٢','3':'٣','4':'٤','5':'٥','6':'٦','7':'٧','8':'٨','9':'٩' };
+
+    let plateType = 'private';
+    let marketConfig = loadLocalConfig();
+    let historyItems = loadHistory();
+    let lastShareSummary = '';
+
+    function loadLocalConfig() {
+      try {
+        const saved = localStorage.getItem('taqyeem_market_config');
+        return saved ? { ...DEFAULT_CONFIG, ...JSON.parse(saved) } : { ...DEFAULT_CONFIG };
+      } catch {
+        return { ...DEFAULT_CONFIG };
+      }
+    }
+
+    function loadHistory() {
+      try {
+        return JSON.parse(localStorage.getItem('taqyeem_history') || '[]');
+      } catch {
+        return [];
+      }
+    }
+
+    async function syncFromSupabase() {
+      if (!SUPABASE_URL || !SUPABASE_ANON_KEY) return;
+      try {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/market_settings?id=eq.1&select=*`, {
+          headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}` }
+        });
+        const rows = await res.json();
+        if (Array.isArray(rows) && rows[0]) {
+          marketConfig = {
+            generalMultiplier: Number(rows[0].general_multiplier) || 1,
+            privateMultiplier: Number(rows[0].private_multiplier) || 1,
+            transportMultiplier: Number(rows[0].transport_multiplier) || 1,
+            spread: Number(rows[0].spread) || 0.18,
+            lastUpdated: (rows[0].updated_at || '').slice(0, 10) || DEFAULT_CONFIG.lastUpdated
+          };
+          localStorage.setItem('taqyeem_market_config', JSON.stringify(marketConfig));
+        }
+      } catch (e) {
+        console.warn('تعذر الاتصال بـ Supabase.');
+      }
+    }
+
+    function setType(type) {
+      plateType = type;
+      document.getElementById('btnPrivate').classList.toggle('active', type === 'private');
+      document.getElementById('btnTransport').classList.toggle('active', type === 'transport');
+      const plate = document.getElementById('plate');
+      const marker = document.getElementById('typeMarker');
+      if (type === 'transport') {
+        plate.classList.add('transport');
+        marker.className = 'marker-tri';
+      } else {
+        plate.classList.remove('transport');
+        marker.className = 'marker-dot';
+      }
+    }
+
+    function parseInputs() {
+      const letters = [...document.getElementById('lettersInput').value]
+        .filter(c => Object.prototype.hasOwnProperty.call(AR_TO_EN, c)).slice(0, 3);
+      const nums = document.getElementById('numbersInput').value.replace(/\D/g, '').slice(0, 4);
+      return { letters, nums };
+    }
+
+    function updatePlate() {
+      const { letters, nums } = parseInputs();
+      const arNums = document.getElementById('arNums');
+      const enNums = document.getElementById('enNums');
+      const arLetters = document.getElementById('arLetters');
+      const enLetters = document.getElementById('enLetters');
+
+      if (nums) {
+        arNums.textContent = [...nums].map(d => DIGITS_MAP[d]).join(' ');
+        enNums.textContent = [...nums].join(' ');
+        arNums.classList.remove('placeholder');
+        enNums.classList.remove('placeholder');
+      } else {
+        arNums.textContent = '١١١';
+        enNums.textContent = '111';
+        arNums.classList.add('placeholder');
+        enNums.classList.add('placeholder');
+      }
+
+      if (letters.length) {
+        arLetters.textContent = letters.join(' ');
+        enLetters.textContent = letters.map(c => AR_TO_EN[c]).join(' ');
+        arLetters.classList.remove('placeholder');
+        enLetters.classList.remove('placeholder');
+      } else {
+        arLetters.textContent = 'ق ي م';
+        enLetters.textContent = 'G V Z';
+        arLetters.classList.add('placeholder');
+        enLetters.classList.add('placeholder');
+      }
+    }
+
+    function openConfirm() {
+      const { letters, nums } = parseInputs();
+      if (!letters.length || !nums.length) {
+        alert('فضلاً أدخل الحروف والأرقام أولاً.');
+        return;
+      }
+      const labelType = plateType === 'transport' ? 'نقل' : 'خصوصي';
+      document.getElementById('confirmSummary').textContent =
+        `الفئة: ${labelType} — الحروف: ${letters.join(' ')} — الأرقام: ${nums}`;
+      document.getElementById('confirmBox').style.display = 'block';
+    }
+
+    function cancelConfirm() {
+      document.getElementById('confirmBox').style.display = 'none';
+    }
+
+    function computeBaseValue(letters, nums) {
+      let base = 2500;
+      let rarity = 'عادية';
+
+      if (nums.length === 1) { base = 180000; rarity = 'نادرة جداً (رقم واحد)'; }
+      else if (nums.length === 2) { base = 42000; rarity = 'مميزة (رقمان)'; }
+      else if (nums.length === 3) { base = 14000; rarity = 'مطلوبة (3 أرقام)'; }
+      else { base = 4500; rarity = 'قياسية (4 أرقام)'; }
+
+      if (nums.length >= 2 && new Set(nums).size === 1) { base *= 2.4; rarity = 'متماثلة مميزة'; }
+
+      const uniqueLetters = new Set(letters).size;
+      if (letters.length === 3 && uniqueLetters === 1) { base *= 2.2; rarity = 'نخبة (حروف متطابقة)'; }
+      else if (letters.length === 3 && uniqueLetters === 2) { base *= 1.25; }
+
+      return { base, rarity };
+    }
+
+    function evaluatePlate() {
+      const { letters, nums } = parseInputs();
+      if (!letters.length || !nums.length) {
+        alert('فضلاً أدخل الحروف والأرقام أولاً.');
+        return;
+      }
+
+      cancelConfirm();
+      const { base, rarity } = computeBaseValue(letters, nums);
+      const typeFactor = plateType === 'transport' ? marketConfig.transportMultiplier : marketConfig.privateMultiplier;
+      const totalMultiplier = Number((typeFactor * marketConfig.generalMultiplier).toFixed(3));
+
+      const estimated = Math.round((base * totalMultiplier) / 100) * 100;
+      const minPrice = Math.round((estimated * (1 - marketConfig.spread)) / 100) * 100;
+      const maxPrice = Math.round((estimated * (1 + marketConfig.spread)) / 100) * 100;
+
+      const labelType = plateType === 'transport' ? 'نقل' : 'خصوصي';
+      lastShareSummary = `تقييم لوحتي (${labelType}): ${letters.join(' ')} - ${nums}\nالقيمة التقديرية: ${estimated.toLocaleString('en-US')} ر.س\nالنطاق السوقي: ${minPrice.toLocaleString('en-US')} إلى ${maxPrice.toLocaleString('en-US')} ر.س`;
+
+      document.getElementById('resPrice').textContent = `${estimated.toLocaleString('en-US')} ر.س`;
+      document.getElementById('resRange').textContent = `النطاق السوقي المتوقع: ${minPrice.toLocaleString('en-US')} — ${maxPrice.toLocaleString('en-US')} ر.س`;
+      document.getElementById('resMult').textContent = `${totalMultiplier}x`;
+      document.getElementById('resRarity').textContent = rarity;
+      document.getElementById('resDate').textContent = marketConfig.lastUpdated;
+      document.getElementById('resNote').textContent = `تم الحساب باستخدام معامل السوق العام (${marketConfig.generalMultiplier}) ومعامل فئة ${labelType} (${typeFactor}).`;
+      document.getElementById('resultCard').style.display = 'block';
+
+      historyItems.unshift({
+        plate: `${letters.join(' ')} • ${nums}`,
+        type: labelType,
+        price: `${estimated.toLocaleString('en-US')} ر.س`
+      });
+      historyItems = historyItems.slice(0, 6);
+      localStorage.setItem('taqyeem_history', JSON.stringify(historyItems));
+      renderHistory();
+    }
+
+    function renderHistory() {
+      const box = document.getElementById('historyList');
+      if (!historyItems.length) {
+        box.innerHTML = '<div class="note">لا توجد تقييمات محفوظة بعد في هذه الجلسة.</div>';
+        return;
+      }
+      box.innerHTML = historyItems.map(item =>
+        `<div class="history-item"><span><strong>${item.plate}</strong> (${item.type})</span><strong>${item.price}</strong></div>`
+      ).join('');
+    }
+
+    function copyShareText() {
+      if (!lastShareSummary) return;
+      navigator.clipboard?.writeText(lastShareSummary)
+        .then(() => alert('تم نسخ نص التقييم بنجاح.'))
+        .catch(() => alert(lastShareSummary));
+    }
+
+    function openAdmin() {
+      document.getElementById('cfgGeneral').value = marketConfig.generalMultiplier;
+      document.getElementById('cfgPrivate').value = marketConfig.privateMultiplier;
+      document.getElementById('cfgTransport').value = marketConfig.transportMultiplier;
+      document.getElementById('cfgSpread').value = marketConfig.spread;
+      document.getElementById('adminStatus').style.display = 'none';
+      document.getElementById('adminModal').style.display = 'flex';
+    }
+    function closeAdmin() { document.getElementById('adminModal').style.display = 'none'; }
+
+    function saveAdminConfig() {
+      marketConfig = {
+        generalMultiplier: Number(document.getElementById('cfgGeneral').value) || 1,
+        privateMultiplier: Number(document.getElementById('cfgPrivate').value) || 1,
+        transportMultiplier: Number(document.getElementById('cfgTransport').value) || 1,
+        spread: Number(document.getElementById('cfgSpread').value) || 0.18,
+        lastUpdated: new Date().toISOString().slice(0, 10)
+      };
+      localStorage.setItem('taqyeem_market_config', JSON.stringify(marketConfig));
+      document.getElementById('adminStatus').style.display = 'block';
+      if (document.getElementById('resultCard').style.display === 'block') evaluatePlate();
+    }
+
+    function openAccount() {
+      const saved = JSON.parse(localStorage.getItem('taqyeem_account') || '{}');
+      document.getElementById('accName').value = saved.name || '';
+      document.getElementById('accPlan').value = saved.plan || 'trial';
+      document.getElementById('accountModal').style.display = 'flex';
+    }
+    function closeAccount() { document.getElementById('accountModal').style.display = 'none'; }
+
+    function saveAccount() {
+      const acc = {
+        name: document.getElementById('accName').value.trim(),
+        plan: document.getElementById('accPlan').value
+      };
+      localStorage.setItem('taqyeem_account', JSON.stringify(acc));
+      document.getElementById('accountSummary').textContent =
+        `الحساب: ${acc.name || 'زائر'} — الباقة: ${acc.plan === 'pro' ? 'التاجر' : 'تجربة مجانية'}`;
+      closeAccount();
+    }
+
+    renderHistory();
+    syncFromSupabase();
+  </script>
+</body>
+</html>
